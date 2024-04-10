@@ -12,3 +12,12 @@ async function load() {
     releases.forEach(r => model.add(new Option(r.label || r.name, r.name)));
   } catch (e) {
     result.textContent = "Could not load data. Try again later.";
+  }
+}
+
+model.addEventListener("change", () => {
+  const r = releases.find(x => x.name === model.value);
+  if (!r) { result.textContent = ""; return; }
+  if (r.eolFrom) result.textContent = "Support end date: " + r.eolFrom;
+  else result.textContent = r.isEol ? "Support has ended." : "No end date announced yet.";
+});
