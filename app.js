@@ -21,3 +21,5 @@ model.addEventListener("change", () => {
   if (r.eolFrom) result.textContent = "Support end date: " + r.eolFrom;
   else result.textContent = r.isEol ? "Support has ended." : "No end date announced yet.";
 });
+
+load();
