@@ -78,4 +78,33 @@ a {
   font-weight: 700;
   letter-spacing: -.035em;
 }
-/* polish */
+
+.brand-mark {
+  position: relative;
+  display: inline-block;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: .48rem;
+  background: var(--red);
+  transform: rotate(-8deg);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+  position: absolute;
+  content: "";
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.brand-mark::before {
+  inset: .32rem;
+}
+
+.brand-mark::after {
+  inset: .62rem;
+  background: #fff;
+}
+
