@@ -199,4 +199,23 @@ h1 {
   border-radius: 50%;
   background: var(--paper);
 }
-/* polish */
+
+.hero-art__label {
+  color: var(--paper);
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.picker {
+  position: relative;
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
