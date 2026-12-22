@@ -360,3 +360,27 @@ select {
   text-align: center;
 }
 
+.card {
+  min-width: 0;
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-left: .45rem solid var(--grey);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 .6rem 1.8rem rgba(20, 33, 61, .045);
+  animation: card-in .24s ease-out both;
+}
+
+.card.red {
+  border-left-color: var(--red);
+}
+
+.card.amber {
+  border-left-color: var(--amber);
+}
+
+.card.green {
+  border-left-color: var(--green);
+}
+
