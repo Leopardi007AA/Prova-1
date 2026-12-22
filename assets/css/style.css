@@ -140,3 +140,36 @@ select {
   padding-block: .5rem 2.2rem;
 }
 
+.hero-copy {
+  max-width: 48rem;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  line-height: 1.12;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 0;
+  font-size: clamp(2.6rem, 7.6vw, 6.25rem);
+  font-weight: 700;
+  letter-spacing: -.075em;
+}
+
+.hero-art {
+  position: relative;
+  display: grid;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  justify-self: end;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 1rem 1rem 0 var(--amber);
+  transform: rotate(-7deg);
+}
+
