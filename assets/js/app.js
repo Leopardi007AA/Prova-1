@@ -43,3 +43,32 @@ function validDate(value) {
   const date = new Date(year, month - 1, day);
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
+
+function localDate(value) {
+  if (!validDate(value)) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function daysTo(value) {
+  const target = localDate(value);
+  if (!target) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((target.getTime() - today.getTime()) / 86400000);
+}
+
+function status(item) {
+  const remaining = item && validDate(item.date) ? daysTo(item.date) : null;
+  if (remaining !== null) {
+    if (remaining < 0) return { cls: "red", text: t("ended"), act: "actEnded" };
+    return {
+      cls: remaining <= 90 ? "red" : remaining <= 365 ? "amber" : "green",
+      text: t("daysLeft").replace("{n}", remaining),
+      act: remaining <= 365 ? "actSoon" : "actOk"
+    };
+  }
+  return item && item.ended
+    ? { cls: "red", text: t("ended"), act: "actEnded" }
+    : { cls: "grey", text: t("noDate"), act: "actNone" };
+}
