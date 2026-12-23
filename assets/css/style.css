@@ -441,3 +441,36 @@ select {
   cursor: pointer;
 }
 
+.actions button:hover {
+  background: var(--soft);
+}
+
+.next {
+  margin: 0 0 1rem;
+  padding: .9rem 1.1rem;
+  border: 1.5px solid var(--amber);
+  border-radius: .9rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.board-actions {
+  margin-top: 1rem;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin: .45rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.site-footer {
+  padding-block: 1.5rem 2.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .84rem;
+}
+
