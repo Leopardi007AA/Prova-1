@@ -8,3 +8,20 @@ const PRODUCTS = {
 const productCache = new Map();
 let lang = "en";
 let current = null;
+let shelf = [];
+let requestVersion = 0;
+
+try {
+  const savedLang = localStorage.getItem("lang");
+  lang = savedLang === "it" || savedLang === "en"
+    ? savedLang
+    : (navigator.language && navigator.language.toLowerCase().startsWith("it") ? "it" : "en");
+} catch (e) {
+  lang = navigator.language && navigator.language.toLowerCase().startsWith("it") ? "it" : "en";
+}
+
+function t(key) {
+  const translations = window.I18N || {};
+  return (translations[lang] && translations[lang][key]) ||
+    (translations.en && translations.en[key]) || key;
+}
