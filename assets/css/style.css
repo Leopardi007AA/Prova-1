@@ -409,3 +409,35 @@ select {
   color: var(--red);
 }
 
+.card p:not(.days) {
+  margin: .35rem 0 .65rem;
+  color: var(--muted);
+}
+
+.card .source {
+  display: inline-block;
+  margin-bottom: .7rem;
+}
+
+.actions,
+.board-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.actions .button,
+.actions button {
+  min-height: 2.55rem;
+  padding: .55rem .8rem;
+  border: 1.5px solid var(--line);
+  border-radius: .65rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
