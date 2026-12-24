@@ -150,3 +150,21 @@ function serviceItem(service) {
     todo
   };
 }
+
+function releaseItem(slug, product, release) {
+  if (!release || typeof release.name !== "string" || !release.name) return null;
+  const prefix = PRODUCTS[slug];
+  const rawLabel = typeof release.label === "string" && release.label ? release.label : release.name;
+  const aliases = slug === "pixel" ? ["Pixel"] : slug === "samsung-mobile" ? ["Galaxy"] : [];
+  const matchedPrefix = [prefix, ...aliases].find(candidate =>
+    rawLabel.toLowerCase().startsWith(candidate.toLowerCase())
+  );
+  const label = matchedPrefix ? rawLabel.slice(matchedPrefix.length).trimStart() : rawLabel;
+  return {
+    id: slug + ":" + release.name,
+    name: [prefix, label].filter(Boolean).join(" "),
+    date: validDate(release.eolFrom) ? release.eolFrom : null,
+    ended: !!release.isEol,
+    source: sourceUrl(product.links && product.links.html, "https://endoflife.date/" + slug)
+  };
+}
