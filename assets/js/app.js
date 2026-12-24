@@ -197,3 +197,23 @@ async function loadModels() {
     $("result").textContent = t("error");
   }
 }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(node => {
+    node.textContent = t(node.dataset.i18n);
+  });
+}
+
+function saveShelf() {
+  try {
+    localStorage.setItem("shelf", JSON.stringify(shelf));
+  } catch (e) {
+    // The app remains usable for this session when browser storage is unavailable.
+  }
+}
+
+function order(item) {
+  if (validDate(item.date)) return daysTo(item.date);
+  return item.ended ? -1 : Infinity;
+}
