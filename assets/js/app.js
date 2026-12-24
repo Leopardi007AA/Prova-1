@@ -335,3 +335,34 @@ function reminderButton(item) {
   };
   return button;
 }
+
+function startExtras() {
+  $("share").onclick = async () => {
+    const lines = ["Last Day"];
+    shelf.forEach(item => lines.push(item.name + ": " + status(item).text + (validDate(item.date) ? " (" + item.date + ")" : "")));
+    lines.push(location.href);
+    const text = lines.join("\n");
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Last Day", text });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        $("msg").textContent = t("copied");
+      } else {
+        throw new Error("Sharing and clipboard are unavailable");
+      }
+    } catch (error) {
+      if (error && error.name !== "AbortError") $("msg").textContent = t("error");
+    }
+  };
+
+  $("lang").onclick = () => {
+    lang = lang === "en" ? "it" : "en";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    applyLang();
+    fillProducts();
+    loadModels();
+    renderShelf();
+    $("msg").textContent = "";
+  };
+}
