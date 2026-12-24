@@ -168,3 +168,32 @@ function releaseItem(slug, product, release) {
     source: sourceUrl(product.links && product.links.html, "https://endoflife.date/" + slug)
   };
 }
+
+async function loadModels() {
+  const slug = $("product").value;
+  const version = ++requestVersion;
+  current = null;
+  showResult();
+  const modelSelect = $("model");
+  modelSelect.replaceChildren(new Option(t("choose"), ""));
+  if (!slug) return;
+
+  try {
+    let list;
+    if (slug === "services") {
+      list = services().map(serviceItem).filter(Boolean);
+    } else {
+      const product = await getProduct(slug);
+      list = product.releases.map(release => releaseItem(slug, product, release)).filter(Boolean);
+    }
+    if (version !== requestVersion || slug !== $("product").value) return;
+    list.forEach((item, index) => modelSelect.add(new Option(item.name, String(index))));
+    modelSelect.onchange = () => {
+      current = list[Number(modelSelect.value)] || null;
+      showResult();
+    };
+  } catch (error) {
+    if (version !== requestVersion || slug !== $("product").value) return;
+    $("result").textContent = t("error");
+  }
+}
