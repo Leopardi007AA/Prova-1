@@ -299,3 +299,39 @@ function startShelf() {
   };
   renderShelf();
 }
+
+function icsEscape(value) {
+  return String(value).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
+}
+
+function reminderButton(item) {
+  const button = el("button", t("remind"), "ics");
+  button.type = "button";
+  button.onclick = () => {
+    const expiry = localDate(item.date);
+    if (!expiry) return;
+    const reminder = new Date(expiry);
+    reminder.setDate(reminder.getDate() - 30);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const start = reminder < today ? expiry : reminder;
+    const stamp = date => String(date.getFullYear()) +
+      String(date.getMonth() + 1).padStart(2, "0") + String(date.getDate()).padStart(2, "0");
+    const uid = encodeURIComponent(item.id).replace(/%/g, "-") + "@lastday";
+    const summary = icsEscape("Last Day: " + item.name + " (" + item.date + ")");
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LastDay//EN", "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT", "UID:" + uid,
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""),
+      "DTSTART;VALUE=DATE:" + stamp(start), "SUMMARY:" + summary,
+      "END:VEVENT", "END:VCALENDAR", ""
+    ];
+    const blobUrl = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = blobUrl;
+    anchor.download = "last-day-reminder.ics";
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  };
+  return button;
+}
