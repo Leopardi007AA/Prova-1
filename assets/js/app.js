@@ -73,3 +73,30 @@ function status(item) {
     : { cls: "grey", text: t("noDate"), act: "actNone" };
 }
 
+function sourceUrl(value, fallback) {
+  try {
+    const url = new URL(value || fallback);
+    return url.protocol === "https:" ? url.href : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+async function getProduct(slug) {
+  if (!Object.prototype.hasOwnProperty.call(PRODUCTS, slug)) throw new Error("Unknown product");
+  if (!productCache.has(slug)) {
+    const pending = fetch("https://endoflife.date/api/v1/products/" + encodeURIComponent(slug))
+      .then(response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(payload => {
+        const product = payload && payload.result;
+        if (!product || !Array.isArray(product.releases)) throw new Error("Invalid product data");
+        return product;
+      });
+    productCache.set(slug, pending);
+    pending.catch(() => productCache.delete(slug));
+  }
+  return productCache.get(slug);
+}
