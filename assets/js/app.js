@@ -217,3 +217,54 @@ function order(item) {
   if (validDate(item.date)) return daysTo(item.date);
   return item.ended ? -1 : Infinity;
 }
+
+function renderShelf() {
+  const box = $("shelf");
+  if (!shelf.length) {
+    box.replaceChildren(el("p", t("empty"), "empty"));
+    return;
+  }
+
+  const cards = [...shelf]
+    .sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name))
+    .map(item => {
+      const itemStatus = status(item);
+      const card = el("div", "", "card " + itemStatus.cls);
+      const actions = el("div", "", "actions");
+      const link = el("a", t("source"), "source");
+      link.href = item.source;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const remove = el("button", t("remove"), "remove");
+      remove.type = "button";
+      remove.onclick = () => {
+        shelf = shelf.filter(saved => saved.id !== item.id);
+        saveShelf();
+        renderShelf();
+      };
+      if (validDate(item.date) && daysTo(item.date) >= 0) actions.append(reminderButton(item));
+      actions.append(remove);
+      card.append(
+        el("h3", item.name),
+        el("p", itemStatus.text, "days"),
+        el("p", item.todo && item.todo[lang] ? item.todo[lang] : t(itemStatus.act)),
+        link,
+        actions
+      );
+      return card;
+    });
+  box.replaceChildren(...cards);
+  const next = shelf
+    .filter(item => validDate(item.date) && daysTo(item.date) >= 0)
+    .sort((a, b) => daysTo(a.date) - daysTo(b.date))[0];
+  const ended = shelf.filter(item =>
+    (validDate(item.date) && daysTo(item.date) < 0) || (!validDate(item.date) && item.ended)
+  ).length;
+  const summary = [];
+  if (next) {
+    const heading = lang === "it" ? "Prossima partenza: " : "Next departure: ";
+    summary.push(heading + next.name + ", " + t("daysLeft").replace("{n}", daysTo(next.date)) + ".");
+  }
+  if (ended) summary.push((lang === "it" ? "Già terminati: " : "Already ended: ") + ended + ".");
+  if (summary.length) box.prepend(el("p", summary.join(" "), "next"));
+}
