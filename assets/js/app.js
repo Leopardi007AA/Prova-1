@@ -268,3 +268,34 @@ function renderShelf() {
   if (ended) summary.push((lang === "it" ? "Già terminati: " : "Already ended: ") + ended + ".");
   if (summary.length) box.prepend(el("p", summary.join(" "), "next"));
 }
+
+function startShelf() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("shelf") || "null");
+    if (Array.isArray(saved)) {
+      const seen = new Set();
+      shelf = saved.filter(item => {
+        if (!item || typeof item.id !== "string" || typeof item.name !== "string" || seen.has(item.id)) return false;
+        seen.add(item.id);
+        item.date = validDate(item.date) ? item.date : null;
+        item.source = sourceUrl(item.source, "https://endoflife.date/");
+        return true;
+      });
+    }
+  } catch (e) {
+    shelf = [];
+  }
+
+  $("add").onclick = () => {
+    if (!current) return;
+    if (shelf.some(item => item.id === current.id)) {
+      $("msg").textContent = t("added");
+      return;
+    }
+    shelf.push(current);
+    saveShelf();
+    renderShelf();
+    $("msg").textContent = "";
+  };
+  renderShelf();
+}
