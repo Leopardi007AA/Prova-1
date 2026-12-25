@@ -327,3 +327,36 @@ select {
   padding-top: clamp(2.5rem, 6vw, 4.4rem);
 }
 
+.board-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.board-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  letter-spacing: -.055em;
+}
+
+.board-heading__rule {
+  height: 1px;
+  flex: 1 1 auto;
+  background: var(--line);
+}
+
+.shelf {
+  min-width: 0;
+}
+
+.empty {
+  margin: 0;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  border: 1px dashed var(--grey);
+  border-radius: 1rem;
+  background: var(--soft);
+  color: var(--muted);
+  text-align: center;
+}
+
