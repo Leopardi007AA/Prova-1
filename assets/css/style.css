@@ -271,3 +271,31 @@ select {
   transition: background-color .16s ease, color .16s ease, transform .16s ease;
 }
 
+.button--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.button--secondary {
+  border-color: var(--line);
+  background: transparent;
+}
+
+.button:disabled {
+  border-color: var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover,
+.language-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.button--primary:not(:disabled):hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
