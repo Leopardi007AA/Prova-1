@@ -33,3 +33,35 @@
         <span class="hero-art__label">01</span>
       </div>
     </section>
+
+    <div class="picker">
+      <div class="picker-fields">
+        <div class="field">
+          <label for="product" data-i18n="product">What do you use?</label>
+          <select id="product" autocomplete="off">
+            <option value="" selected data-i18n="choose">Choose…</option>
+            <option value="iphone">iPhone</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="model" data-i18n="model">Which one?</label>
+          <select id="model" autocomplete="off">
+            <option value="" selected data-i18n="choose">Choose…</option>
+          </select>
+        </div>
+      </div>
+      <div class="picker-result" id="result" aria-live="polite" aria-atomic="true"></div>
+      <button class="button button--primary" id="add" type="button" data-i18n="add" disabled>Add to my shelf</button>
+    </div>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title" data-i18n="shelf">My departures board</h2>
+        <span class="board-heading__rule" aria-hidden="true"></span>
+      </div>
+      <div id="shelf" class="shelf" aria-live="polite" aria-atomic="false"></div>
+      <div class="board-actions">
+        <button class="button button--secondary" id="share" type="button" data-i18n="share">Share my board</button>
+      </div>
+      <p class="message" id="msg" role="status" aria-live="polite"></p>
+    </section>
