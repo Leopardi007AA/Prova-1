@@ -100,3 +100,28 @@ async function getProduct(slug) {
   }
   return productCache.get(slug);
 }
+
+function fillProducts() {
+  const select = $("product");
+  const chosen = select.value;
+  select.replaceChildren(new Option(t("choose"), ""));
+  Object.entries(PRODUCTS).forEach(([value, label]) => select.add(new Option(label, value)));
+  if (services().length) select.add(new Option(t("services"), "services"));
+  select.value = chosen;
+}
+
+function showResult() {
+  const add = $("add");
+  add.disabled = !current;
+  const result = $("result");
+  if (!current) {
+    result.replaceChildren();
+    return;
+  }
+  const source = el("a", t("source"), "source");
+  source.href = current.source;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  const dateText = current.date && validDate(current.date) ? " (" + current.date + ")" : "";
+  result.replaceChildren(el("span", status(current).text + dateText + " · "), source);
+}
