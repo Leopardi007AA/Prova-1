@@ -366,3 +366,14 @@ function startExtras() {
     $("msg").textContent = "";
   };
 }
+
+function init() {
+  applyLang();
+  fillProducts();
+  $("product").onchange = loadModels;
+  loadModels();
+  startShelf();
+  startExtras();
+}
+
+init();
