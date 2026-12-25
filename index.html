@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="Find out what stops receiving support first.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <title>Last Day</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <main>
-    <h1>Last Day</h1>
-    <p>When does your iPhone stop getting updates?</p>
-    <label for="model">Model</label>
-    <select id="model"><option value="">Loading...</option></select>
-    <div id="result" aria-live="polite"></div>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+  <header class="site-header">
+    <a class="brand" href="#main">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <strong data-i18n="title">Last Day</strong>
+    </a>
+    <button class="language-toggle" id="lang" type="button">IT / EN</button>
+  </header>
