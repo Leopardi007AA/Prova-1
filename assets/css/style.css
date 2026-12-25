@@ -384,3 +384,28 @@ select {
   border-left-color: var(--green);
 }
 
+.card.grey {
+  border-left-color: var(--grey);
+}
+
+.card h3 {
+  margin-bottom: .35rem;
+  font-size: 1.15rem;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.days {
+  margin: .35rem 0 .55rem;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.card.red .days {
+  color: var(--red);
+}
+
