@@ -588,3 +588,42 @@ select {
   }
 }
 
+@media (max-width: 22rem) {
+  .site-header,
+  .page-shell,
+  .site-footer {
+    width: calc(100% - 1.25rem);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 3.4rem;
+  }
+
+  .hero-art {
+    width: 2.8rem;
+    box-shadow: .25rem .25rem 0 var(--amber);
+  }
+
+  .hero-art__label {
+    font-size: .9rem;
+  }
+
+  .hero-art__orbit--outer {
+    inset: 12%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
