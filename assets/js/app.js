@@ -125,3 +125,28 @@ function showResult() {
   const dateText = current.date && validDate(current.date) ? " (" + current.date + ")" : "";
   result.replaceChildren(el("span", status(current).text + dateText + " · "), source);
 }
+
+function serviceItem(service) {
+  if (!service || typeof service.name !== "string" || !service.name.trim()) return null;
+  let officialSource;
+  try {
+    officialSource = new URL(service.source);
+    if (officialSource.protocol !== "https:") return null;
+  } catch (e) {
+    return null;
+  }
+  const todo = {};
+  ["en", "it"].forEach(language => {
+    const what = service[language === "en" ? "whatEn" : "whatIt"] || "";
+    const action = service[language === "en" ? "actionEn" : "actionIt"] || "";
+    todo[language] = [what, action].filter(Boolean).join(" ");
+  });
+  return {
+    id: "service:" + service.name,
+    name: service.name,
+    date: validDate(service.date) ? service.date : null,
+    ended: false,
+    source: officialSource.href,
+    todo
+  };
+}
