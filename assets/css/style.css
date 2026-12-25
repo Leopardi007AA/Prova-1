@@ -474,3 +474,60 @@ select {
   font-size: .84rem;
 }
 
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #F1F3F8;
+    --paper: #0E1526;
+    --panel: #19233B;
+    --red: #FF6B7D;
+    --amber: #FFC247;
+    --green: #43C6B4;
+    --grey: #A4ACBC;
+    --muted: #C0C7D4;
+    --line: rgba(241, 243, 248, .17);
+    --soft: rgba(241, 243, 248, .06);
+    --shadow: 0 18px 48px rgba(0, 0, 0, .2);
+    --focus: #FFD36B;
+  }
+
+  .hero-art {
+    box-shadow: 1rem 1rem 0 var(--amber);
+  }
+
+  .hero-art__marker {
+    border-color: var(--red);
+    background: var(--paper);
+  }
+
+  .card.red .days {
+    color: var(--red);
+  }
+
+  .button--primary {
+    border-color: var(--red);
+    background: var(--red);
+    color: #0E1526;
+  }
+
+  .button--primary:not(:disabled):hover {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: #0E1526;
+  }
+
+  .next {
+    background: #19233B;
+  }
+}
+
